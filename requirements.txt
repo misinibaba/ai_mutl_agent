@@ -1,0 +1,14 @@
+langchain
+langchain-community
+langchain-openai
+langchain-google-genai
+aiohttp
+beautifulsoup4
+lxml
+langchain-huggingface
+qdrant-client
+sentence-transformers
+scikit-learn
+fastapi
+uvicorn
+mcp

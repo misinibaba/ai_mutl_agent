@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./qdrant_data:/qdrant/storage
+    # Qdrant向量数据库，数据持久化到本地qdrant_data目录
+
+  fastchat:
+    image: ghcr.io/lm-sys/fastchat:latest
+    container_name: fastchat
+    ports:
+      - "8000:8000"
+    command: >
+      bash -c "
+        fastchat-model-worker --model-path /models/chatglm3-6b --model-names chatglm3-6b --host 0.0.0.0 --port 8000
+      "
+    volumes:
+      - /your/local/path/to/chatglm3-6b:/models/chatglm3-6b
+    # 请将 /your/local/path/to/chatglm3-6b 替换为你本地ChatGLM3-6B模型的实际路径 
